@@ -366,6 +366,7 @@ function result(){const [a,b]=V.scores,w=+(b>a);beep(850);renderView('<div class
 function lengths(){return '<div class="choices"><div><label>Tur sayısı</label>'+options('count',[3,5,7],count)+'</div><div><label>Cevap süresi (sn)</label>'+options('secs',[10,20,30],secs)+'</div></div>'}
 function showHome(own){
  let name='';try{name=localStorage.getItem('piknik-ad')||''}catch{}
+ if(['Kedi','Tavşan'].includes(name))name='';
  const code=own===true?'':cleanCode(location.hash),me=code?1:0,ask='<div class="names one"><label class="b'+me+'">'+faces(me)+'<span><small>Senin adın</small><input autocomplete="off" maxlength="14" id="nick" value="'+esc(name)+'" placeholder="'+(me?FRIEND:'Adını yaz')+'"></span></label></div>';
  renderView(code?ask+'<br><p>Kelime Pikniği’ne davetlisin!</p>'+btn(ico('play')+'Oyuna katıl','joinRoom()')+btn('Kendi odamı kurayım','showHome(true)','secondary')
  :ask+lengths()+btn(ico('play')+'Oda kur ve davet et','createRoom()')+'<p class="hint">Herkes kendi telefonundan, sırayla yazar.</p><form class="flex join" onsubmit="event.preventDefault();joinRoom()"><input class="box" id="code" aria-label="Oda kodu" placeholder="Oda kodu" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false"><button>Katıl</button></form>'+btn('Tek telefonda sırayla oyna','showLocal()','secondary'),'home')
